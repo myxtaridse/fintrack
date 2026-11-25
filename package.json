@@ -1,0 +1,25 @@
+{
+  "name": "@myxtaridse/fintrack",
+  "version": "1.0.0",
+  "description": "**«Мой бюджет»** - это веб-приложение, которое помогает следить за личными финансами, планировать расходы и лучше понимать свои денежные привычки.",
+  "homepage": "https://github.com/myxtaridse/fintrack#readme",
+  "bugs": {
+    "url": "https://github.com/myxtaridse/fintrack/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myxtaridse/fintrack.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "npx vitest run",
+    "test:coverage": "npx vitest run --coverage"
+  },
+  "devDependencies": {
+    "oxlint": "^1.94.0",
+    "vitest": "^5.1.1"
+  }
+}
