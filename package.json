@@ -21,5 +21,9 @@
   "devDependencies": {
     "oxlint": "^1.94.0",
     "vitest": "^5.1.1"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }
