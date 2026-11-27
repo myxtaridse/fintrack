@@ -34,11 +34,17 @@
   --font-nav: "Lato", sans-serif;
 }
 
+body {
+  @apply font-sans text-main-text;
+}
+
 .nav-link {
-  @apply w-full flex items-center gap-3 px-3 py-2
-    rounded-xl text-[#7C8A9D] font-medium
+  @apply min-w-0 flex flex-col items-center gap-3 p-1
+    rounded-md text-[#7C8A9D] font-medium text-xs
     hover:bg-nav-active-hover cursor-pointer
-    transition-colors duration-200;
+    transition-colors duration-200
+    md:flex-row md:text-base md:w-full
+    md:px-3 md:py-2 md:rounded-xl;
 }
 
 .active {
