@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-main: #EEF2F7;
+  --bg-nav: #F8FAFC;
+  --bg-nav-active: #E9F1FC;
+  --bg-nav-active-hover: #C8DBEF;
+
+  --text-nav-active: #3E75BB;
+  --text-main: #1E1E1E;
+}
+
+.dark {
+  --bg-main: #0F131A;
+  --bg-nav: #171B24;
+  --bg-nav-active: #25324D;
+  --bg-nav-active-hover: #1C2840;
+
+  --text-nav-active: #EEF1F7;
+  --text-main: #EEF1F7;
+}
+
+@theme inline {
+  --color-main: var(--bg-main);
+  --color-nav: var(--bg-nav);
+  --color-nav-active: var(--bg-nav-active);
+  --color-nav-active-hover: var(--bg-nav-active-hover);
+
+  --color-main-text: var(--text-main);
+  --color-nav-active-text: var(--text-nav-active);
+  
+  --font-sans: "Montserrat", sans-serif;
+  --font-nav: "Lato", sans-serif;
+}
+
+.nav-link {
+  @apply w-full flex items-center gap-3 px-3 py-2
+    rounded-xl text-[#7C8A9D] font-medium
+    hover:bg-nav-active-hover cursor-pointer
+    transition-colors duration-200;
+}
+
+.active {
+  @apply bg-nav-active text-nav-active-text;
+}
+
+#nav-menu.collapsed {
+  @apply w-18 px-2;
+}
+
+#nav-menu.collapsed .nav-link,
+#nav-menu.collapsed .sidebar-header {
+  @apply justify-center px-0;
+}
+
+#nav-menu.collapsed .nav-text,
+#nav-menu.collapsed #toggleHidden {
+  @apply hidden;
+}
+
