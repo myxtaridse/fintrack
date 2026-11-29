@@ -19,7 +19,7 @@ navLinks.forEach((link) => {
   })
 })
 
-toggleHidden.addEventListener("click", (e) => {
+toggleHidden.addEventListener("click", () => {
   nav.classList.add("collapsed");
 })
 
