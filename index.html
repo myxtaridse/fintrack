@@ -61,13 +61,219 @@
         <p class="nav-text hidden md:block">Светлая тема</p>
       </div>
     </nav>
-    <main class="px-4 pt-16 pb-24 md:p-8">
+    <main class="px-4 pt-16 pb-24 md:p-8 flex-1 grid content-start gap-5 grid-cols-1 items-start">
       <h2>Доброе утро, Гость! 👋</h2>
-      <section class="">
-        
-      </section>
+      <div class="w-full flex items-center shadow-[0_2px_14px_rgba(40, 80, 160, .06)] justify-between gap-3 flex-wrap mb-4 text-sm bg-white rounded-xl px-5 py-6 min-w-0">
+        <span>Настройка не завершена: расчёты пока неточные.</span>
+        <button id="btn-open-modal" class="q-btn q-btn-primary">Продолжить настройку</button>
+      </div>
     </main>
   </div>
-  <script src="./src/index.js" type="module" />
+  <dialog id="quiz-dialog" class="fixed inset-0 z-50 hidden open:flex min-h-dvh min-w-full items-center justify-center bg-black/20 p-4 backdrop-blur-[1px]">
+    <div class="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-[750px] flex-col gap-8 rounded-3xl bg-white px-6 py-4 sm:px-10">
+      <button id="btn-close-modal"
+    class="absolute right-4 top-4 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-white/75 text-2xl leading-none text-[#6f7a8c] hover:bg-white hover:text-[#1b2230] max-md:right-3 max-md:top-3">×</button>
+      <div class="shrink-0 text-center flex flex-col gap-3">
+        <p id="quiz-step" class="hidden text-xs text-[#1E1E1E]/60 md:block">Шаг 1 из 4</p>
+        <div id="quiz-progress" class="flex justify-center gap-1.5">
+          <i class="h-1.5 w-16 rounded-full bg-[#E8EDF6] data-[on]:bg-[#3977D0]"></i>
+          <i class="h-1.5 w-16 rounded-full bg-[#E8EDF6] data-[on]:bg-[#3977D0]"></i>
+          <i class="h-1.5 w-16 rounded-full bg-[#E8EDF6] data-[on]:bg-[#3977D0]"></i>
+          <i class="h-1.5 w-16 rounded-full bg-[#E8EDF6] data-[on]:bg-[#3977D0]"></i>
+        </div>
+      </div>
+      <section>
+        <header class="text-center">
+          <h2 class="q-title">Знакомство</h2>
+          <p class="q-sub max-w-[470px]">
+            Приложение поможет вам контролировать доходы и расходы, планировать бюджет и следить за своими накоплениями.
+          </p>
+        </header>
+
+        <div class="mt-6 flex flex-col gap-3">
+          <div>
+            <label class="q-label" for="q-name">Как вас зовут?</label>
+            <input id="q-name" name="name" class="q-field" maxlength="30" placeholder="Ваше имя" autocomplete="given-name">
+          </div>
+
+          <div>
+            <label class="q-label" for="q-balance">Ваш текущий баланс</label>
+            <input type="number" id="q-balance" name="balance" class="q-field" placeholder="0 ₽">
+          </div>
+
+          <p class="q-hint">
+            Всё необязательно: данные можно добавить позже или изменить в настройках бюджета.
+          </p>
+        </div>
+      </section>
+      <section hidden class="max-h-[400px] space-y-8 overflow-y-auto px-1 [scrollbar-width:thin] [scrollbar-color:#E8EDF6_transparent]">
+        <header class="text-center">
+          <h2 class="q-title">Регулярные платежи и доходы</h2>
+          <p class="q-sub max-w-[470px]">
+            Шаг необязательный: регулярным платёж можно сделать и позже, при добавлении операции.
+          </p>
+        </header>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="q-chip">Аренда жилья</button>
+          <button type="button" class="q-chip">Коммунальные услуги</button>
+          <button type="button" class="q-chip">Связь и интернет</button>
+          <button type="button" class="q-chip">Кредит</button>
+          <button type="button" class="q-chip">Подписки</button>
+          <button type="button" class="q-chip">Транспорт</button>
+          <button type="button" class="q-chip">Зарплата</button>
+          <button type="button" class="q-chip">Подработка</button>
+        </div>
+
+        <form>
+          <fieldset class="flex gap-1 rounded-xl bg-[#F2F4F8] p-1">
+            <label class="flex-1">
+              <input class="peer sr-only" type="radio" name="type" value="exp" checked>
+              <span class="grid h-9 cursor-pointer place-items-center rounded-lg text-sm text-[#1E1E1E]/60 peer-checked:bg-white peer-checked:font-semibold peer-checked:text-[#1E1E1E]">
+                Расход
+              </span>
+            </label>
+
+            <label class="flex-1">
+              <input class="peer sr-only" type="radio" name="type" value="inc">
+              <span class="grid h-9 cursor-pointer place-items-center rounded-lg text-sm text-[#1E1E1E]/60 peer-checked:bg-white peer-checked:font-semibold peer-checked:text-[#1E1E1E]">
+                Доход
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label class="q-label" for="o-name">Название</label>
+              <input id="o-name" name="name" placeholder="Коммунальные услуги" class="q-field">
+            </div>
+
+            <div>
+              <label class="q-label" for="o-amount">Сумма</label>
+              <input id="o-amount" name="amount" inputmode="decimal" placeholder="4 500 ₽" class="q-field">
+            </div>
+
+            <div>
+              <label class="q-label" for="o-date">Ближайшая дата</label>
+              <input id="o-date" name="date" type="date" class="q-field">
+            </div>
+
+            <div>
+              <label class="q-label" for="o-period">Периодичность</label>
+              <select id="o-period" name="period" class="q-field">
+                <option value="once">Разово</option>
+                <option value="week">Раз в неделю</option>
+                <option value="two">Раз в 2 недели</option>
+                <option value="month" selected>Раз в месяц</option>
+              </select>
+            </div>
+
+            <label class="flex cursor-pointer items-center gap-2 text-sm text-[#1E1E1E]/60">
+              <input type="checkbox" name="man" checked class="size-4 accent-[#111A29]">
+              Обязательный платёж
+            </label>
+
+            <button type="submit" class="q-btn q-btn-primary">
+              Добавить
+            </button>
+          </div>
+        </form>
+
+        <ul id="ops-list" class="mt-4 divide-y divide-[#edf0f5] rounded-2xl bg-white px-5 shadow-[0_2px_14px_rgba(40,80,160,.07)] empty:hidden"></ul>
+
+        <p id="ops-empty" class="q-hint">
+          Пока пусто. Обязательный платёж — то, что нельзя не заплатить. Остальные траты приложение считает гибкими.
+        </p>
+      </section>
+      <section hidden class="max-h-[400px] space-y-8 overflow-y-auto px-1 [scrollbar-width:thin] [scrollbar-color:#E8EDF6_transparent]">
+        <header class="text-center">
+          <h2 class="q-title">Цели накоплений</h2>
+          <p class="q-sub max-w-[530px]">
+            Отложенные деньги не считаются доступными для трат. Цель можно создать позже, а деньги в неё отложить при добавлении операции.
+          </p>
+        </header>
+
+        <form>
+          <div class="mt-6 grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
+            <div>
+              <label class="q-label" for="g-name">Название</label>
+              <input id="g-name" name="name" placeholder="Отпуск, ноутбук, резерв" class="q-field">
+            </div>
+
+            <div>
+              <label class="q-label" for="g-saved">Уже накоплено</label>
+              <input id="g-saved" name="saved" inputmode="decimal" placeholder="0 ₽" class="q-field">
+            </div>
+
+            <div>
+              <label class="q-label" for="g-target">Целевая сумма</label>
+              <input id="g-target" name="target" inputmode="decimal" placeholder="100 000 ₽" class="q-field">
+            </div>
+
+            <div>
+              <label class="q-label" for="g-due">Срок</label>
+              <input id="g-due" name="due" type="date" class="q-field">
+            </div>
+
+            <div>
+              <label class="q-label" for="g-plan">Откладываю в месяц</label>
+              <input id="g-plan" name="plan" inputmode="decimal" placeholder="5 000 ₽" class="q-field">
+            </div>
+
+            <button type="submit" class="q-btn q-btn-primary">
+              Добавить
+            </button>
+          </div>
+        </form>
+
+        <ul id="goals-list" class="mt-4 divide-y divide-[#edf0f5] rounded-2xl bg-white px-5 shadow-[0_2px_14px_rgba(40,80,160,.07)] empty:hidden"></ul>
+
+        <p id="goals-empty" class="q-hint">
+          Пока пусто. Откладываете без конкретной цели? Создайте цель «Резерв».
+        </p>
+      </section>
+      <section hidden>
+        <header class="text-center">
+          <h2 class="q-title">Расчёт бюджета</h2>
+          <p class="q-sub max-w-[530px]">
+            Мы подставили рекомендуемый лимит на повседневные траты. Измените его, если нужно: расчёт обновится сразу.
+          </p>
+        </header>
+
+        <div class="mt-6 grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label class="q-label" for="q-limit">Лимит на повседневные траты</label>
+            <input id="q-limit" name="limit" inputmode="decimal" placeholder="Например, 1 500 ₽" class="q-field">
+            <p class="mt-1.5 text-xs leading-relaxed text-[#D64545]">
+              Рекомендуем 0 ₽ в день, исходя из ваших данных. Можно изменить.
+            </p>
+          </div>
+
+          <div class="q-card">
+            <p class="mb-1.5 text-xs text-[#1E1E1E]/60">Доступно для трат</p>
+            <output id="q-free" class="text-xl font-semibold">100 000 ₽</output>
+            <p class="mt-2 text-[11.5px] leading-normal text-[#6f7a8c]">На ближайшие 30 дней</p>
+          </div>
+
+          <div class="q-card">
+            <p class="mb-1.5 text-xs text-[#1E1E1E]/60">Лимит на день</p>
+            <output id="q-daily" class="text-xl font-semibold">10 000 ₽</output>
+            <p class="mt-2 text-[11.5px] leading-normal text-[#6f7a8c]">На повседневные траты</p>
+          </div>
+        </div>
+      </section>
+      <footer class="ml-auto flex w-full gap-2 sm:w-1/2">
+        <button type="button" id="quiz-back" class="q-btn q-btn-secondary flex-1">
+          Назад
+        </button>
+        <button type="button" id="quiz-next" class="q-btn q-btn-primary flex-1">
+          Продолжить
+        </button>
+      </footer>
+      <div class="pointer-events-none absolute -inset-3 -z-10 rounded-4xl bg-white/20"></div>
+    </div>
+  </dialog>
+  <script src="./src/index.js" type="module"></script>
+  <script src="./src/quiz.js" type="module"></script>
 </body>
 </html>

@@ -64,4 +64,52 @@ body {
 #nav-menu.collapsed #toggleHidden {
   @apply hidden;
 }
+.q-title {
+  @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+}
 
+.q-sub {
+  @apply mx-auto mt-2 text-xs leading-relaxed text-[#1E1E1E]/60;
+}
+
+.q-label {
+  @apply mb-1.5 block text-xs text-[#1E1E1E]/60;
+}
+
+.q-field {
+  @apply h-11 w-full rounded-xl border-0 bg-white px-4;
+  @apply text-sm text-[#1E1E1E];
+  @apply shadow-[0_2px_10px_rgba(40,80,160,.08)];
+  @apply outline-none placeholder:text-[#1E1E1E]/40;
+  @apply focus-visible:ring-2 focus-visible:ring-[#3977D0]/40;
+}
+
+.q-hint {
+  @apply text-xs leading-normal text-[#1E1E1E]/60;
+}
+
+.q-btn {
+  @apply inline-flex h-11 cursor-pointer items-center justify-center;
+  @apply rounded-xl px-6 text-sm font-medium;
+  @apply transition-colors disabled:cursor-default disabled:opacity-60;
+}
+
+.q-btn-primary {
+  @apply bg-[#111A29] text-white hover:bg-[#24344C];
+}
+
+.q-btn-secondary {
+  @apply bg-[#F2F4F8] text-[#1E1E1E]/50 hover:bg-[#E8EDF6];
+}
+
+.q-chip {
+  @apply cursor-pointer rounded-full bg-white px-3.5 py-2;
+  @apply text-xs text-[#1E1E1E]/60;
+  @apply shadow-[0_1px_6px_rgba(40,80,160,.1)];
+  @apply transition-colors hover:bg-[#F2F4F8];
+}
+
+.q-card {
+  @apply rounded-2xl bg-white p-4;
+  @apply shadow-[0_2px_14px_rgba(40,80,160,.07)];
+}
