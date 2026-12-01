@@ -211,6 +211,9 @@
   .relative {
     position: relative;
   }
+  .static {
+    position: static;
+  }
   .-inset-3 {
     inset: calc(var(--spacing) * -3);
   }
@@ -246,6 +249,12 @@
   }
   .z-50 {
     z-index: 50;
+  }
+  .m-auto {
+    margin: auto;
+  }
+  .mx-auto {
+    margin-inline: auto;
   }
   .mt-0 {
     margin-top: 0px;
@@ -300,9 +309,9 @@
     width: calc(var(--spacing) * 5);
     height: calc(var(--spacing) * 5);
   }
-  .size-9 {
-    width: calc(var(--spacing) * 9);
-    height: calc(var(--spacing) * 9);
+  .size-8 {
+    width: calc(var(--spacing) * 8);
+    height: calc(var(--spacing) * 8);
   }
   .h-1 {
     height: var(--spacing);
@@ -315,6 +324,9 @@
   }
   .h-9 {
     height: calc(var(--spacing) * 9);
+  }
+  .h-full {
+    height: 100%;
   }
   .h-screen {
     height: 100vh;
@@ -331,11 +343,14 @@
   .w-0 {
     width: 0px;
   }
+  .w-1 {
+    width: var(--spacing);
+  }
+  .w-1\/2 {
+    width: calc(1 / 2 * 100%);
+  }
   .w-7 {
     width: calc(var(--spacing) * 7);
-  }
-  .w-16 {
-    width: calc(var(--spacing) * 16);
   }
   .w-full {
     width: 100%;
@@ -349,8 +364,8 @@
   .max-w-\[530px\] {
     max-width: 530px;
   }
-  .max-w-\[750px\] {
-    max-width: 750px;
+  .max-w-full {
+    max-width: 100%;
   }
   .min-w-0 {
     min-width: 0px;
@@ -480,9 +495,6 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .bg-\[\#E8EDF6\] {
-    background-color: #E8EDF6;
-  }
   .bg-\[\#F2F4F8\] {
     background-color: #F2F4F8;
   }
@@ -498,26 +510,32 @@
   .bg-main {
     background-color: var(--bg-main);
   }
+  .bg-modal-input {
+    background-color: var(--bg-modal-input);
+  }
+  .bg-modal-input\/75 {
+    background-color: var(--bg-modal-input);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--bg-modal-input) 75%, transparent);
+    }
+  }
+  .bg-modal-progress {
+    background-color: var(--bg-modal-progress);
+  }
   .bg-nav {
     background-color: var(--bg-nav);
   }
   .bg-nav-active {
     background-color: var(--bg-nav-active);
   }
+  .bg-nav\/20 {
+    background-color: var(--bg-nav);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--bg-nav) 20%, transparent);
+    }
+  }
   .bg-white {
     background-color: var(--color-white);
-  }
-  .bg-white\/20 {
-    background-color: color-mix(in srgb, #fff 20%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
-    }
-  }
-  .bg-white\/75 {
-    background-color: color-mix(in srgb, #fff 75%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-white) 75%, transparent);
-    }
   }
   .fill-current {
     fill: currentcolor;
@@ -534,14 +552,11 @@
   .p-1 {
     padding: var(--spacing);
   }
-  .p-4 {
-    padding: calc(var(--spacing) * 4);
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
   }
   .px-1 {
     padding-inline: var(--spacing);
-  }
-  .px-2 {
-    padding-inline: calc(var(--spacing) * 2);
   }
   .px-3 {
     padding-inline: calc(var(--spacing) * 3);
@@ -592,10 +607,6 @@
   .text-\[11\.5px\] {
     font-size: 11.5px;
   }
-  .leading-none {
-    --tw-leading: 1;
-    line-height: 1;
-  }
   .leading-normal {
     --tw-leading: var(--leading-normal);
     line-height: var(--leading-normal);
@@ -614,17 +625,23 @@
   .text-\[\#1E1E1E\]\/60 {
     color: color-mix(in oklab, #1E1E1E 60%, transparent);
   }
-  .text-\[\#6f7a8c\] {
-    color: #6f7a8c;
-  }
-  .text-\[\#7C8A9D\] {
-    color: #7C8A9D;
-  }
   .text-\[\#D64545\] {
     color: #D64545;
   }
   .text-main-text {
     color: var(--text-main);
+  }
+  .text-main-text\/60 {
+    color: var(--text-main);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--text-main) 60%, transparent);
+    }
+  }
+  .text-main-text\/80 {
+    color: var(--text-main);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--text-main) 80%, transparent);
+    }
   }
   .uppercase {
     text-transform: uppercase;
@@ -634,9 +651,6 @@
   }
   .accent-\[\#111A29\] {
     accent-color: #111A29;
-  }
-  .opacity-80 {
-    opacity: 80%;
   }
   .shadow-\[0_2px_14px_rgba\(40\,80\,160\,\.07\)\] {
     --tw-shadow: 0 2px 14px var(--tw-shadow-color, rgba(40,80,160,.07));
@@ -705,18 +719,18 @@
       --tw-scale-z: 110%;
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
+    .hover\:bg-modal-input:hover {
+      background-color: var(--bg-modal-input);
+    }
     .hover\:bg-nav-active-hover:hover {
       background-color: var(--bg-nav-active-hover);
     }
-    .hover\:bg-white:hover {
-      background-color: var(--color-white);
-    }
-    .hover\:text-\[\#1b2230\]:hover {
-      color: #1b2230;
+    .hover\:text-main-text:hover {
+      color: var(--text-main);
     }
   }
-  .data-\[on\]\:bg-\[\#3977D0\][data-on] {
-    background-color: #3977D0;
+  .data-\[on\]\:bg-modal-progress-active[data-on] {
+    background-color: var(--bg-modal-progress-active);
   }
   @media (width < 48rem) {
     .max-md\:top-3 {
@@ -724,6 +738,13 @@
     }
     .max-md\:right-3 {
       right: calc(var(--spacing) * 3);
+    }
+    .max-md\:w-auto\! {
+      width: auto !important;
+    }
+    .max-md\:rounded-b-none {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
     }
   }
   @media (width >= 40rem) {
@@ -735,9 +756,6 @@
     }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .sm\:px-10 {
-      padding-inline: calc(var(--spacing) * 10);
     }
   }
   @media (width >= 48rem) {
@@ -756,8 +774,14 @@
     .md\:h-screen {
       height: 100vh;
     }
+    .md\:w-1\/3 {
+      width: calc(1 / 3 * 100%);
+    }
     .md\:w-64 {
       width: calc(var(--spacing) * 64);
+    }
+    .md\:max-w-\[750px\] {
+      max-width: 750px;
     }
     .md\:shrink-0 {
       flex-shrink: 0;
@@ -765,8 +789,14 @@
     .md\:flex-col {
       flex-direction: column;
     }
+    .md\:items-center {
+      align-items: center;
+    }
     .md\:gap-3 {
       gap: calc(var(--spacing) * 3);
+    }
+    .md\:p-0 {
+      padding: 0px;
     }
     .md\:p-8 {
       padding: calc(var(--spacing) * 8);
@@ -784,6 +814,11 @@
   --bg-nav: #F8FAFC;
   --bg-nav-active: #E9F1FC;
   --bg-nav-active-hover: #C8DBEF;
+  --bg-btn-primary: #111A29;
+  --bg-btn-secondary: #F2F4F8;
+  --bg-modal-input: #fff;
+  --bg-modal-progress: #E8EDF6;
+  --bg-modal-progress-active: #3977D0;
   --text-nav-active: #3E75BB;
   --text-main: #1E1E1E;
 }
@@ -792,6 +827,11 @@
   --bg-nav: #171B24;
   --bg-nav-active: #25324D;
   --bg-nav-active-hover: #1C2840;
+  --bg-btn-primary: #1C2840;
+  --bg-btn-secondary: #202735;
+  --bg-modal-input: #202735;
+  --bg-modal-progress: #202735;
+  --bg-modal-progress-active: #1C2840;
   --text-nav-active: #EEF1F7;
   --text-main: #EEF1F7;
 }
@@ -801,6 +841,7 @@ body {
 }
 .nav-link {
   display: flex;
+  width: 100%;
   min-width: 0px;
   cursor: pointer;
   flex-direction: column;
@@ -808,11 +849,13 @@ body {
   gap: calc(var(--spacing) * 3);
   border-radius: var(--radius-md);
   padding: var(--spacing);
-  font-size: var(--text-xs);
-  line-height: var(--tw-leading, var(--text-xs--line-height));
+  font-size: 10px;
   --tw-font-weight: var(--font-weight-medium);
   font-weight: var(--font-weight-medium);
-  color: #7C8A9D;
+  color: var(--text-main);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--text-main) 60%, transparent);
+  }
   transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
   transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
   transition-duration: var(--tw-duration, var(--default-transition-duration));
@@ -865,6 +908,7 @@ body {
   font-weight: var(--font-weight-semibold);
   --tw-tracking: var(--tracking-tight);
   letter-spacing: var(--tracking-tight);
+  color: var(--text-main);
   @media (width >= 40rem) {
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
@@ -877,14 +921,20 @@ body {
   line-height: var(--tw-leading, var(--text-xs--line-height));
   --tw-leading: var(--leading-relaxed);
   line-height: var(--leading-relaxed);
-  color: color-mix(in oklab, #1E1E1E 60%, transparent);
+  color: var(--text-main);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--text-main) 60%, transparent);
+  }
 }
 .q-label {
   margin-bottom: calc(var(--spacing) * 1.5);
   display: block;
   font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
-  color: color-mix(in oklab, #1E1E1E 60%, transparent);
+  color: var(--text-main);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--text-main) 60%, transparent);
+  }
 }
 .q-field {
   height: calc(var(--spacing) * 11);
@@ -892,17 +942,20 @@ body {
   border-radius: var(--radius-xl);
   border-style: var(--tw-border-style);
   border-width: 0px;
-  background-color: var(--color-white);
+  background-color: var(--bg-modal-input);
   padding-inline: calc(var(--spacing) * 4);
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
-  color: #1E1E1E;
+  color: var(--text-main);
   --tw-shadow: 0 2px 10px var(--tw-shadow-color, rgba(40,80,160,.08));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   --tw-outline-style: none;
   outline-style: none;
   &::placeholder {
-    color: color-mix(in oklab, #1E1E1E 40%, transparent);
+    color: var(--text-main);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--text-main) 40%, transparent);
+    }
   }
   &:focus-visible {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
@@ -917,7 +970,10 @@ body {
   line-height: var(--tw-leading, var(--text-xs--line-height));
   --tw-leading: var(--leading-normal);
   line-height: var(--leading-normal);
-  color: color-mix(in oklab, #1E1E1E 60%, transparent);
+  color: var(--text-main);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--text-main) 60%, transparent);
+  }
 }
 .q-btn {
   display: inline-flex;
@@ -942,7 +998,7 @@ body {
   }
 }
 .q-btn-primary {
-  background-color: #111A29;
+  background-color: var(--bg-btn-primary);
   color: var(--color-white);
   &:hover {
     @media (hover: hover) {
@@ -951,8 +1007,11 @@ body {
   }
 }
 .q-btn-secondary {
-  background-color: #F2F4F8;
-  color: color-mix(in oklab, #1E1E1E 50%, transparent);
+  background-color: var(--bg-btn-secondary);
+  color: var(--text-main);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--text-main) 60%, transparent);
+  }
   &:hover {
     @media (hover: hover) {
       background-color: #E8EDF6;
@@ -981,7 +1040,7 @@ body {
 }
 .q-card {
   border-radius: var(--radius-2xl);
-  background-color: var(--color-white);
+  background-color: var(--bg-modal-input);
   padding: calc(var(--spacing) * 4);
   --tw-shadow: 0 2px 14px var(--tw-shadow-color, rgba(40,80,160,.07));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
