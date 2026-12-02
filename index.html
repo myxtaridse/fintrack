@@ -61,12 +61,53 @@
         <p class="nav-text hidden md:block">Светлая тема</p>
       </div>
     </nav>
-    <main class="px-4 pt-16 pb-24 md:p-8 flex-1 grid content-start gap-5 grid-cols-1 items-start">
-      <h2>Доброе утро, Гость! 👋</h2>
-      <div class="w-full flex items-center shadow-[0_2px_14px_rgba(40, 80, 160, .06)] justify-between gap-3 flex-wrap mb-4 text-sm bg-nav rounded-xl px-5 py-6 min-w-0">
+    <main class="px-4 pt-16 pb-24 md:p-8 flex-1 grid content-start gap-5 grid-cols-1 items-start md:grid-cols-2">
+      <h2 class="col-span-full">Доброе утро, Гость! 👋</h2>
+      <section class="col-span-full w-full flex items-center shadow-[0_2px_14px_rgba(40, 80, 160, .06)] justify-between gap-3 flex-wrap text-sm bg-nav rounded-xl px-5 py-6 min-w-0">
         <span>Настройка не завершена: расчёты пока неточные.</span>
         <button id="btn-open-modal" class="q-btn q-btn-primary">Продолжить настройку</button>
-      </div>
+      </section>
+      <section class="bg-linear-[165deg,#bfd6ff_0%,#e4eeff_28%,#fff_62%] w-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6">
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-main-text/80">Общий баланс</span>
+          <div class="ml-auto text-main-text/60 bg-nav hover:bg-nav-active p-2 rounded-lg cursor-pointer shrink-0 transition-colors">
+            <svg class="size-4 shrink-0 fill-current" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.96866 9.96915H2.74854C2.17929 9.96915 1.71729 10.4318 1.71729 11.0004C1.71729 11.5696 2.17929 12.0316 2.74854 12.0316H9.96866L9.96797 19.2518C9.96797 19.821 10.43 20.283 10.9992 20.2837C11.5685 20.2837 12.0305 19.821 12.0305 19.2525L12.0312 12.0316H19.2513C19.8205 12.0316 20.2825 11.5696 20.2825 11.0004C20.2825 10.4318 19.8205 9.96915 19.2513 9.96915H12.0312L12.0318 2.74971C12.0318 2.18046 11.5698 1.71777 11.0006 1.71777C10.4313 1.71777 9.96935 2.17977 9.96935 2.74902L9.96866 9.96915Z" />
+            </svg>
+          </div>
+          <div class="text-main-text/60 bg-nav hover:bg-nav-active p-2 rounded-lg cursor-pointer shrink-0 transition-colors">
+            <svg class="size-4 shrink-0 fill-none stroke-current" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.75 7.33301H13.75M13.75 7.33301C13.75 8.8518 14.9812 10.083 16.5 10.083C18.0188 10.083 19.25 8.85179 19.25 7.33301C19.25 5.81423 18.0188 4.58301 16.5 4.58301C14.9812 4.58301 13.75 5.81423 13.75 7.33301ZM8.25 14.6663H19.25M8.25 14.6663C8.25 16.1852 7.01878 17.4163 5.5 17.4163C3.98122 17.4163 2.75 16.1852 2.75 14.6663C2.75 13.1475 3.98122 11.9163 5.5 11.9163C7.01878 11.9163 8.25 13.1475 8.25 14.6663Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <h1 class="text-3xl font-semibold">248 000 ₽</h1>
+        <div class="flex flex-col gap-3">
+          <span class="text-xs text-main-text/60">Распределение средств</span>
+          <div class="flex gap-1 h-2.5 w-full">
+            <i class="w-3/10 h-full rounded-full bg-[#3977D0]"></i>
+            <i class="w-5/10 h-full rounded-full bg-[#33A754]"></i>
+            <i class="w-2/10 h-full rounded-full bg-[#DE6B0D]"></i>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex gap-3 items-center">
+              <i class="w-2.5 h-2.5 rounded-full bg-[#3977D0]"></i>
+              <span class="text-sm">Обязательные платежи</span>
+              <h4 class="ml-auto font-semibold">83 950 ₽</h4>
+            </div>
+            <div class="flex gap-3 items-center">
+              <i class="w-2.5 h-2.5 rounded-full bg-[#33A754]"></i>
+              <span class="text-sm">Свободные средства</span>
+              <h4 class="ml-auto font-semibold">114 050 ₽</h4>
+            </div>
+            <div class="flex gap-3 items-center">
+              <i class="w-2.5 h-2.5 rounded-full bg-[#DE6B0D]"></i>
+              <span class="text-sm">Накопления</span>
+              <h4 class="ml-auto font-semibold">50 000 ₽</h4>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
   <dialog id="quiz-dialog" class="fixed inset-0 z-50 hidden open:flex min-h-dvh min-w-full items-end justify-center md:items-center bg-black/20 backdrop-blur-[1px]">
