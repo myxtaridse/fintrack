@@ -8,7 +8,7 @@
   <title>Мой бюджет</title>
 </head>
 <body>
-  <div class="bg-main w-screen h-screen overflow-hidden flex">
+  <div class="bg-main w-screen h-dvh overflow-hidden flex">
     <nav id="nav-menu" class="bg-nav md:h-screen w-0 p-0 md:w-64 md:shrink-0 md:py-7 md:px-3 flex flex-col items-center justify-center transition-[width,padding] duration-300 ease-in-out">
       <div class="sidebar-header fixed top-0 left-0 flex items-center gap-3 px-3 py-2 w-full md:static">
         <img id="logo" class="w-7 h-7 shrink-0 cursor-pointer transition-[transform] duration-200 ease hover:scale-110" src="./assets/icon.svg" alt="Мой бюджет" />
@@ -61,7 +61,7 @@
         <p class="nav-text hidden md:block">Светлая тема</p>
       </div>
     </nav>
-    <main class="px-4 pt-16 pb-24 md:p-8 flex-1 grid content-start gap-5 grid-cols-1 items-start md:grid-cols-2">
+    <main class="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pt-16 pb-24 md:p-8 grid content-start gap-5 grid-cols-1 items-start md:grid-cols-2">
       <h2 class="col-span-full">Доброе утро, Гость! 👋</h2>
       <section class="col-span-full w-full flex items-center shadow-[0_2px_14px_rgba(40, 80, 160, .06)] justify-between gap-3 flex-wrap text-sm bg-nav rounded-xl px-5 py-6 min-w-0">
         <span>Настройка не завершена: расчёты пока неточные.</span>
@@ -130,6 +130,27 @@
           <p class="mt-2 text-xs leading-normal text-main-text opacity-60">из <span class="text-[#3977D0]">8 000 ₽</span> запланированного бюджета</p>
         </div>
       </section>
+      <section class="bg-nav col-span-full w-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6 shadow-[0_2px_14px_rgba(40, 80, 160, .06)]">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm text-main-text/80">Аналитика расходов и доходов</span>
+          <fieldset class="ml-auto flex gap-1 rounded-lg bg-nav-active p-1 text-sm">
+            <label>
+              <input class="peer sr-only" type="radio" name="chart-period" value="week">
+              <span class="block cursor-pointer rounded-lg px-3 py-2 transition-colors hover:bg-nav/80 peer-checked:bg-nav">Неделя</span>
+            </label>
+            <label>
+              <input class="peer sr-only" type="radio" name="chart-period" value="month" checked>
+              <span class="block cursor-pointer rounded-lg px-3 py-2 transition-colors hover:bg-nav/80 peer-checked:bg-nav">Месяц</span>
+            </label>
+            <label>
+              <input class="peer sr-only" type="radio" name="chart-period" value="year">
+              <span class="block cursor-pointer rounded-lg px-3 py-2 transition-colors hover:bg-nav/80 peer-checked:bg-nav">Неделя</span>
+            </label>
+          </fieldset>
+        </div>
+        <div class="text-sm text-main-text/80 text-center my-10">График появится, когда вы добавите первые операции</div>
+      </section>
+      
     </main>
   </div>
   <dialog id="quiz-dialog" class="fixed inset-0 z-50 hidden open:flex min-h-dvh min-w-full items-end justify-center md:items-center bg-black/20 backdrop-blur-[1px]">
