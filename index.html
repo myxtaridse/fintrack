@@ -61,7 +61,7 @@
         <p class="nav-text hidden md:block">Светлая тема</p>
       </div>
     </nav>
-    <main class="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pt-16 pb-24 md:p-8 grid content-start gap-5 grid-cols-1 items-start md:grid-cols-2">
+    <main class="min-h-0 min-w-0 flex-1 overflow-y-auto px-2.5 pt-16 pb-24 md:p-8 grid content-start gap-5 grid-cols-1 items-start md:grid-cols-2">
       <h2 class="col-span-full">Доброе утро, Гость! 👋</h2>
       <section class="col-span-full w-full flex items-center shadow-[0_2px_14px_rgba(40, 80, 160, .06)] justify-between gap-3 flex-wrap text-sm bg-nav rounded-xl px-5 py-6 min-w-0">
         <span>Настройка не завершена: расчёты пока неточные.</span>
@@ -125,9 +125,9 @@
           </div>
         </div>
         <div class="mt-auto">
-          <p class="mb-1.5 text-xs text-main-text/60">Доступно для трат</p>
+          <p class="mb-1.5 text-xs text-main-text/80">Доступно для трат</p>
           <output class="text-2xl font-semibold">100 000 ₽</output>
-          <p class="mt-2 text-xs leading-normal text-main-text opacity-60">из <span class="text-[#3977D0]">8 000 ₽</span> запланированного бюджета</p>
+          <p class="mt-2 text-xs leading-normal text-main-text opacity-80">из <span class="text-[#3977D0]">8 000 ₽</span> запланированного бюджета</p>
         </div>
       </section>
       <section class="bg-nav col-span-full w-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6 shadow-[0_2px_14px_rgba(40, 80, 160, .06)]">
@@ -148,13 +148,32 @@
             </label>
           </fieldset>
         </div>
-        <div class="text-sm text-main-text/80 text-center my-10">График появится, когда вы добавите первые операции</div>
+        <div class="text-xs text-main-text/80 text-center my-10">График появится, когда вы добавите первые операции</div>
       </section>
-      
+      <section class="bg-nav w-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6 shadow-[0_2px_14px_rgba(40, 80, 160, .06)]">
+        <span class="text-sm text-main-text/80">Цели накоплений</span>
+        <div class="text-xs text-main-text/80">Целей пока нет. Создайте первую: деньги на неё не будут считаться доступными.</div>
+        <div class="text-[#3E75BB] flex items-center text-sm gap-2 cursor-pointer hover:bg-nav-active w-max p-2 rounded-lg -ml-2">
+          <svg class="size-3 shrink-0 fill-current" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.46382 10.1763V0.00028038H5.97582V10.1763H4.46382ZM-0.000175714 5.80828V4.39228H10.4398V5.80828H-0.000175714Z" />
+          </svg>
+          <span>Новая цель</span>
+        </div>
+      </section>
+      <section class="bg-nav w-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6 shadow-[0_2px_14px_rgba(40, 80, 160, .06)]">
+        <span class="text-sm text-main-text/80">Последние операции</span>
+        <div class="text-xs text-main-text/80">Операций пока нет. Добавьте первую трату или доход, и здесь появится история.</div>
+        <div class="text-[#3E75BB] flex items-center text-sm gap-2 cursor-pointer hover:bg-nav-active w-max p-2 rounded-lg -ml-2">
+          <svg class="size-3 shrink-0 fill-current" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.46382 10.1763V0.00028038H5.97582V10.1763H4.46382ZM-0.000175714 5.80828V4.39228H10.4398V5.80828H-0.000175714Z" />
+          </svg>
+          <span>Новая операция</span>
+        </div>
+      </section>
     </main>
   </div>
   <dialog id="quiz-dialog" class="fixed inset-0 z-50 hidden open:flex min-h-dvh min-w-full items-end justify-center md:items-center bg-black/20 backdrop-blur-[1px]">
-    <div class="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-full flex-col gap-8 rounded-3xl max-md:rounded-b-none bg-nav px-6 py-4 md:max-w-[750px]">
+    <div class="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-full flex-col gap-8 rounded-3xl max-md:rounded-b-none bg-nav px-2.5 py-4 md:max-w-[750px] md:px-6">
       <button id="btn-close-modal"
         class="absolute right-4 top-4 z-10 size-8 m-auto cursor-pointer rounded-full bg-modal-input/75 text-2xl text-main-text/80 hover:bg-modal-input hover:text-main-text max-md:right-3 max-md:top-3">×</button>
       <div class="shrink-0 text-center flex flex-col gap-3">

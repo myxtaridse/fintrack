@@ -26,7 +26,8 @@
   --bg-nav-active: #25324D;
   --bg-nav-active-hover: #1C2840;
 
-  --bg-btn-primary: #1C2840;
+  /* --bg-btn-primary: #1C2840; */
+  --bg-btn-primary: #2856A3;
   --bg-btn-secondary: #202735;
 
   --bg-modal-input: #202735;
@@ -66,12 +67,12 @@ body {
 }
 
 .nav-link {
-  @apply w-full min-w-0 flex flex-col items-center gap-3 p-1
+  @apply w-full min-w-0 flex flex-col items-center gap-2 p-1
     rounded-md text-main-text/60 font-medium text-[10px]
     hover:bg-nav-active-hover cursor-pointer
     transition-colors duration-200
-    md:flex-row md:text-base md:w-full
-    md:px-3 md:py-2 md:rounded-xl;
+    md:flex-row md:text-sm md:w-full
+    md:px-3 md:py-2 md:rounded-xl md:gap-4;
 }
 
 .active {
@@ -141,11 +142,10 @@ body {
   @apply shadow-[0_2px_14px_rgba(40,80,160,.07)];
 }
 
-/* Общий вид карточек главной (замена длинной строки классов на каждой секции) */
+
 .card {
   @apply rounded-xl bg-nav px-3 py-4 shadow-[0_2px_14px_rgba(40,80,160,.06)] md:px-5 md:py-6;
 }
 .card-title {
   @apply text-sm text-main-text/70;
 }
-/* Нужны токены из quiz-theme.css (--q-seg, --q-seg-on, --q-line) и balance-card.css (--seg-blue/green/orange) */
