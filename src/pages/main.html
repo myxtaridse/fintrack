@@ -110,12 +110,47 @@
           </div>
         </section>
         <section class="min-h-50 flex flex-col h-full relative w-full shadow-[0_2px_14px_rgba(40, 80, 160, .06)] bg-nav rounded-xl px-3 py-4 md:px-5 md:py-6">
-          <div class="flex items-center gap-2 cursor-pointer hover:bg-nav-active w-max p-2 rounded-lg -ml-2">
-            <span class="text-sm">Бюджет на сегодня</span>
-            <div class="text-main-text/80">
-              <svg class="size-2.5 shrink-0 fill-current" viewBox="0 0 15 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7.36401 5.36426L6.36401 5.36426L6.36401 7.36426L7.36401 7.36426L8.36401 7.36426L8.36401 5.36426L7.36401 5.36426ZM6.65691 8.07136C7.04743 8.46189 7.6806 8.46189 8.07112 8.07136L14.4351 1.7074C14.8256 1.31688 14.8256 0.683714 14.4351 0.29319C14.0446 -0.0973347 13.4114 -0.0973346 13.0209 0.29319L7.36401 5.95004L1.70716 0.29319C1.31663 -0.0973341 0.68347 -0.0973341 0.292946 0.29319C-0.0975787 0.683715 -0.0975787 1.31688 0.292946 1.7074L6.65691 8.07136Z" />
+          <div class="relative w-max">
+            <button type="button" id="budget-select-trigger"
+              class="group -ml-2 flex cursor-pointer items-center gap-2 rounded-lg p-2 text-sm transition-colors hover:bg-nav-active active:bg-nav-active">
+              <span id="bp-label">Бюджет на сегодня</span>
+              <svg class="size-2.5 shrink-0 fill-current text-main-text/80 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 15 9" aria-hidden="true">
+                <path d="M7.36401 5.36426L6.36401 5.36426L6.36401 7.36426L7.36401 7.36426L8.36401 7.36426L8.36401 5.36426L7.36401 5.36426ZM6.65691 8.07136C7.04743 8.46189 7.6806 8.46189 8.07112 8.07136L14.4351 1.7074C14.8256 1.31688 14.8256 0.683714 14.4351 0.29319C14.0446 -0.0973347 13.4114 -0.0973346 13.0209 0.29319L7.36401 5.95004L1.70716 0.29319C1.31663 -0.0973341 0.68347 -0.0973341 0.292946 0.29319C-0.0975787 0.683715 -0.0975787 1.31688 0.292946 1.7074L6.65691 8.07136Z"/>
               </svg>
+            </button>
+
+            <div id="budget-select-panel"
+              class="hidden absolute left-0 top-full z-20 mt-1 min-w-60 rounded-xl bg-modal-input p-1.5 shadow-[0_12px_32px_rgba(40,70,130,.18)] max-md:hidden">
+              <fieldset class="flex flex-col gap-1">
+                <legend class="sr-only">Период бюджета</legend>
+                <label class="group relative block cursor-pointer">
+                  <input class="sr-only" type="radio" name="bp-desk" value="day" checked>
+                  <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+                    <span>Бюджет на сегодня<small class="block text-xs text-main-text/60">6 декабря</small></span>
+                    <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m5 12 5 5 9-10"/>
+                    </svg>
+                  </span>
+                </label>
+                <label class="group relative block cursor-pointer">
+                  <input class="sr-only" type="radio" name="bp-desk" value="week">
+                  <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+                    <span>Бюджет на неделю<small class="block text-xs text-main-text/60">30 ноября – 6 декабря</small></span>
+                    <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m5 12 5 5 9-10"/>
+                    </svg>
+                  </span>
+                </label>
+                <label class="group relative block cursor-pointer">
+                  <input class="sr-only" type="radio" name="bp-desk" value="month">
+                  <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+                    <span>Бюджет на месяц<small class="block text-xs text-main-text/60">1 – 31 декабря</small></span>
+                    <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m5 12 5 5 9-10"/>
+                    </svg>
+                  </span>
+                </label>
+              </fieldset>
             </div>
           </div>
           <div
@@ -225,7 +260,6 @@
               <h2 class="ml-auto text-[#D64545]">- 5 000 Р</h2>
             </div>
           </div>
-          <!-- <div class="text-xs text-main-text/80">Операций пока нет. Добавьте первую трату или доход, и здесь появится история.</div> -->
           <div class="mt-auto text-[#3E75BB] flex items-center text-sm gap-2 cursor-pointer hover:bg-nav-active w-max p-2 rounded-lg -ml-2">
             <svg class="size-3 shrink-0 fill-current" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M4.46382 10.1763V0.00028038H5.97582V10.1763H4.46382ZM-0.000175714 5.80828V4.39228H10.4398V5.80828H-0.000175714Z" />
@@ -236,6 +270,45 @@
       </div>
     </main>
   </div>
+  <dialog id="dialog" class="fixed inset-0 z-50 hidden open:flex min-h-dvh min-w-full items-end justify-center md:items-center bg-black/20 backdrop-blur-[1px]">
+    <div class="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-full flex-col gap-8 rounded-3xl max-md:rounded-b-none bg-nav px-2.5 py-4 md:max-w-[750px] md:px-6">
+      <button id="btn-close-modal"
+        class="absolute right-4 top-4 z-10 size-8 m-auto cursor-pointer rounded-full bg-modal-input/75 text-2xl text-main-text/80 hover:bg-modal-input hover:text-main-text max-md:right-3 max-md:top-3">×</button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <template id="budget-select-dialog-template">
+    <fieldset class="mt-8 p-1.5 flex flex-col gap-1">
+      <legend class="sr-only">Период бюджета</legend>
+      <label class="group relative block cursor-pointer">
+        <input class="sr-only" type="radio" name="bp-desk" value="day" checked>
+        <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+          <span>Бюджет на сегодня<small class="block text-xs text-main-text/60">6 декабря</small></span>
+          <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5 9-10"/>
+          </svg>
+        </span>
+      </label>
+      <label class="group relative block cursor-pointer">
+        <input class="sr-only" type="radio" name="bp-desk" value="week">
+        <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+          <span>Бюджет на неделю<small class="block text-xs text-main-text/60">30 ноября – 6 декабря</small></span>
+          <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5 9-10"/>
+          </svg>
+        </span>
+      </label>
+      <label class="group relative block cursor-pointer">
+        <input class="sr-only" type="radio" name="bp-desk" value="month">
+        <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+          <span>Бюджет на месяц<small class="block text-xs text-main-text/60">1 – 31 декабря</small></span>
+          <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5 9-10"/>
+          </svg>
+        </span>
+      </label>
+    </fieldset>
+  </template>
   <script src="/src/js/app.js" type="module"></script>
 </body>
 </html>
