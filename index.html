@@ -33,19 +33,19 @@
           </svg>
           <p class="nav-text">Операции</p>
         </a>
-        <a href="#budget" class="nav-link">
+        <a href="./src/pages/budget.html" class="nav-link">
           <svg class="size-5 shrink-0 fill-none stroke-current" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
             <path d="M2.75 7.33301H13.75M13.75 7.33301C13.75 8.8518 14.9812 10.083 16.5 10.083C18.0188 10.083 19.25 8.85179 19.25 7.33301C19.25 5.81423 18.0188 4.58301 16.5 4.58301C14.9812 4.58301 13.75 5.81423 13.75 7.33301ZM8.25 14.6663H19.25M8.25 14.6663C8.25 16.1852 7.01878 17.4163 5.5 17.4163C3.98122 17.4163 2.75 16.1852 2.75 14.6663C2.75 13.1475 3.98122 11.9163 5.5 11.9163C7.01878 11.9163 8.25 13.1475 8.25 14.6663Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <p class="nav-text">Бюджет</p>
         </a>
-        <a href="#analytics" class="nav-link">
+        <a href="./src/pages/analytics.html" class="nav-link">
           <svg class="size-5 shrink-0 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M14 7C14 6.44772 14.4477 6 15 6H21C21.5523 6 22 6.44772 22 7V13C22 13.5523 21.5523 14 21 14C20.4477 14 20 13.5523 20 13V9.41421L13.2071 16.2071C12.8166 16.5976 12.1834 16.5976 11.7929 16.2071L8.5 12.9142L3.70711 17.7071C3.31658 18.0976 2.68342 18.0976 2.29289 17.7071C1.90237 17.3166 1.90237 16.6834 2.29289 16.2929L7.79289 10.7929C8.18342 10.4024 8.81658 10.4024 9.20711 10.7929L12.5 14.0858L18.5858 8H15C14.4477 8 14 7.55228 14 7Z" />
           </svg>
           <p class="nav-text">Аналитика</p>
         </a>
-        <a href="#capital" class="nav-link">
+        <a href="./src/pages/capital.html" class="nav-link">
           <svg class="size-5 shrink-0 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12ZM2.16 12C2.16 17.4345 6.56552 21.84 12 21.84C17.4345 21.84 21.84 17.4345 21.84 12C21.84 6.56552 17.4345 2.16 12 2.16C6.56552 2.16 2.16 6.56552 2.16 12Z" />
             <path d="M19.4284 11.9999C19.4284 16.1025 16.1025 19.4284 11.9999 19.4284C7.89717 19.4284 4.57129 16.1025 4.57129 11.9999C4.57129 7.89717 7.89717 4.57129 11.9999 4.57129C16.1025 4.57129 19.4284 7.89717 19.4284 11.9999ZM6.79986 11.9999C6.79986 14.8717 9.12798 17.1999 11.9999 17.1999C14.8717 17.1999 17.1999 14.8717 17.1999 11.9999C17.1999 9.12798 14.8717 6.79986 11.9999 6.79986C9.12798 6.79986 6.79986 9.12798 6.79986 11.9999Z" />
@@ -61,212 +61,254 @@
         <p class="nav-text hidden md:block">Светлая тема</p>
       </div>
     </nav>
-    <main id="app-content" class="min-h-0 min-w-0 flex-1 overflow-y-auto px-2.5 pt-16 pb-24 md:p-8"></main>
+    <main id="app-content" class="min-h-0 min-w-0 flex-1 overflow-y-auto px-2.5 pt-16 pb-24 md:p-8">
+      <div class="grid content-start gap-5 grid-cols-1 items-start md:grid-cols-2">
+        <h2 class="col-span-full">Доброе утро, Гость! 👋</h2>
+        <section class="col-span-full w-full flex items-center shadow-[0_2px_14px_rgba(40, 80, 160, .06)] justify-between gap-3 flex-wrap text-sm bg-nav rounded-xl px-5 py-6 min-w-0">
+          <span>Настройка не завершена: расчёты пока неточные.</span>
+          <button id="btn-open-modal" class="q-btn q-btn-primary">Продолжить настройку</button>
+        </section>
+        <section class="bg-main-section-balance w-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6 shadow-[0_2px_14px_rgba(40, 80, 160, .06)]">
+          <div class="flex items-center gap-2">
+            <span class="text-sm text-main-text/80">Общий баланс</span>
+            <div class="ml-auto text-main-text/60 bg-nav hover:bg-nav-active p-2 rounded-lg cursor-pointer shrink-0 transition-colors">
+              <svg class="size-4 shrink-0 fill-current" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.96866 9.96915H2.74854C2.17929 9.96915 1.71729 10.4318 1.71729 11.0004C1.71729 11.5696 2.17929 12.0316 2.74854 12.0316H9.96866L9.96797 19.2518C9.96797 19.821 10.43 20.283 10.9992 20.2837C11.5685 20.2837 12.0305 19.821 12.0305 19.2525L12.0312 12.0316H19.2513C19.8205 12.0316 20.2825 11.5696 20.2825 11.0004C20.2825 10.4318 19.8205 9.96915 19.2513 9.96915H12.0312L12.0318 2.74971C12.0318 2.18046 11.5698 1.71777 11.0006 1.71777C10.4313 1.71777 9.96935 2.17977 9.96935 2.74902L9.96866 9.96915Z" />
+              </svg>
+            </div>
+            <div class="text-main-text/60 bg-nav hover:bg-nav-active p-2 rounded-lg cursor-pointer shrink-0 transition-colors">
+              <svg class="size-4 shrink-0 fill-none stroke-current" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.75 7.33301H13.75M13.75 7.33301C13.75 8.8518 14.9812 10.083 16.5 10.083C18.0188 10.083 19.25 8.85179 19.25 7.33301C19.25 5.81423 18.0188 4.58301 16.5 4.58301C14.9812 4.58301 13.75 5.81423 13.75 7.33301ZM8.25 14.6663H19.25M8.25 14.6663C8.25 16.1852 7.01878 17.4163 5.5 17.4163C3.98122 17.4163 2.75 16.1852 2.75 14.6663C2.75 13.1475 3.98122 11.9163 5.5 11.9163C7.01878 11.9163 8.25 13.1475 8.25 14.6663Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <h1 class="text-3xl font-semibold">248 000 ₽</h1>
+          <div class="flex flex-col gap-3">
+            <span class="text-xs text-main-text/60">Распределение средств</span>
+            <div class="flex gap-1 h-2.5 w-full">
+              <i class="w-3/10 h-full rounded-full bg-[#3977D0]"></i>
+              <i class="w-5/10 h-full rounded-full bg-[#33A754]"></i>
+              <i class="w-2/10 h-full rounded-full bg-[#DE6B0D]"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex gap-3 items-center">
+                <i class="w-2.5 h-2.5 rounded-full bg-[#3977D0]"></i>
+                <span class="text-sm">Обязательные платежи</span>
+                <h4 class="ml-auto font-semibold">83 950 ₽</h4>
+              </div>
+              <div class="flex gap-3 items-center">
+                <i class="w-2.5 h-2.5 rounded-full bg-[#33A754]"></i>
+                <span class="text-sm">Свободные средства</span>
+                <h4 class="ml-auto font-semibold">114 050 ₽</h4>
+              </div>
+              <div class="flex gap-3 items-center">
+                <i class="w-2.5 h-2.5 rounded-full bg-[#DE6B0D]"></i>
+                <span class="text-sm">Накопления</span>
+                <h4 class="ml-auto font-semibold">50 000 ₽</h4>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="min-h-50 flex flex-col h-full relative w-full shadow-[0_2px_14px_rgba(40, 80, 160, .06)] bg-nav rounded-xl px-3 py-4 md:px-5 md:py-6">
+          <div class="relative w-max">
+            <button type="button" id="budget-select-trigger"
+              class="group -ml-2 flex cursor-pointer items-center gap-2 rounded-lg p-2 text-sm transition-colors hover:bg-nav-active active:bg-nav-active">
+              <span id="bp-label">Бюджет на сегодня</span>
+              <svg class="size-2.5 shrink-0 fill-current text-main-text/80 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 15 9" aria-hidden="true">
+                <path d="M7.36401 5.36426L6.36401 5.36426L6.36401 7.36426L7.36401 7.36426L8.36401 7.36426L8.36401 5.36426L7.36401 5.36426ZM6.65691 8.07136C7.04743 8.46189 7.6806 8.46189 8.07112 8.07136L14.4351 1.7074C14.8256 1.31688 14.8256 0.683714 14.4351 0.29319C14.0446 -0.0973347 13.4114 -0.0973346 13.0209 0.29319L7.36401 5.95004L1.70716 0.29319C1.31663 -0.0973341 0.68347 -0.0973341 0.292946 0.29319C-0.0975787 0.683715 -0.0975787 1.31688 0.292946 1.7074L6.65691 8.07136Z"/>
+              </svg>
+            </button>
+
+            <div id="budget-select-panel"
+              class="hidden absolute left-0 top-full z-20 mt-1 min-w-60 rounded-xl bg-modal-input p-1.5 shadow-[0_12px_32px_rgba(40,70,130,.18)] max-md:hidden">
+              <fieldset class="flex flex-col gap-1">
+                <legend class="sr-only">Период бюджета</legend>
+                <label class="group relative block cursor-pointer">
+                  <input class="sr-only" type="radio" name="bp-desk" value="day" checked>
+                  <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+                    <span>Бюджет на сегодня<small class="block text-xs text-main-text/60">6 декабря</small></span>
+                    <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m5 12 5 5 9-10"/>
+                    </svg>
+                  </span>
+                </label>
+                <label class="group relative block cursor-pointer">
+                  <input class="sr-only" type="radio" name="bp-desk" value="week">
+                  <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+                    <span>Бюджет на неделю<small class="block text-xs text-main-text/60">30 ноября – 6 декабря</small></span>
+                    <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m5 12 5 5 9-10"/>
+                    </svg>
+                  </span>
+                </label>
+                <label class="group relative block cursor-pointer">
+                  <input class="sr-only" type="radio" name="bp-desk" value="month">
+                  <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+                    <span>Бюджет на месяц<small class="block text-xs text-main-text/60">1 – 31 декабря</small></span>
+                    <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m5 12 5 5 9-10"/>
+                    </svg>
+                  </span>
+                </label>
+              </fieldset>
+            </div>
+          </div>
+          <div
+            class="absolute top-5 right-5 size-32 shrink-0 rounded-full bg-main flex items-center justify-center md:size-36">
+            <div class="size-26 rounded-full bg-nav flex flex-col justify-center items-center md:size-28">
+              <output class="text-xl font-semibold md:text-2xl">68%</output>
+              <span class="text-xs text-main-text/60">использовано</span>
+            </div>
+          </div>
+          <div class="mt-auto">
+            <p class="mb-1.5 text-xs text-main-text/80">Доступно для трат</p>
+            <output class="text-2xl font-semibold">100 000 ₽</output>
+            <p class="mt-2 text-xs leading-normal text-main-text opacity-80">из <span class="text-[#3977D0]">8 000 ₽</span> запланированного бюджета</p>
+          </div>
+        </section>
+        <section class="bg-nav col-span-full w-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6 shadow-[0_2px_14px_rgba(40, 80, 160, .06)]">
+          <div class="flex flex-col items-start gap-3 md:flex-row md:items-center">
+            <span class="text-sm text-main-text/80">Аналитика расходов и доходов</span>
+            <fieldset class="ml-none flex gap-1 rounded-lg bg-nav-active p-1 text-sm md:ml-auto">
+              <label>
+                <input class="peer sr-only" type="radio" name="chart-period" value="week">
+                <span class="block cursor-pointer rounded-lg px-2 md:px-3 py-1 md:py-2 transition-colors hover:bg-nav/80 peer-checked:bg-nav">Неделя</span>
+              </label>
+              <label>
+                <input class="peer sr-only" type="radio" name="chart-period" value="month" checked>
+                <span class="block cursor-pointer rounded-lg px-2 md:px-3 py-1 md:py-2 transition-colors hover:bg-nav/80 peer-checked:bg-nav">Месяц</span>
+              </label>
+              <label>
+                <input class="peer sr-only" type="radio" name="chart-period" value="year">
+                <span class="block cursor-pointer rounded-lg px-2 md:px-3 py-1 md:py-2 transition-colors hover:bg-nav/80 peer-checked:bg-nav">Год</span>
+              </label>
+            </fieldset>
+          </div>
+          <div class="text-xs text-main-text/80 text-center my-10">График появится, когда вы добавите первые операции</div>
+        </section>
+        <section class="bg-nav w-full h-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6 shadow-[0_2px_14px_rgba(40, 80, 160, .06)]">
+          <span class="text-sm text-main-text/80">Цели накоплений</span>
+          <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <h2 class="text-main-text font-medium">Отпуск в Италии</h2>
+                <h2 class="text-[#3977D0] font-medium">72%</h2>
+              </div>
+              <p class="text-main-text/60 text-xs">72 000 Р из 100 000 Р</p>
+              <div class="h-2 relative">
+                <div class="w-full h-full bg-[#3977D0]/10 rounded-full"></div>
+                <div class="absolute top-0 left-0 w-3/4 h-full bg-[#3977D0] rounded-full"></div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between items-center">
+                <h2 class="text-main-text font-medium">Отпуск в Италии</h2>
+                <h2 class="text-[#3977D0] font-medium">72%</h2>
+              </div>
+              <p class="text-main-text/60 text-xs">72 000 Р из 100 000 Р</p>
+              <div class="h-2 relative">
+                <div class="w-full h-full bg-[#3977D0]/10 rounded-full"></div>
+                <div class="absolute top-0 left-0 w-3/4 h-full bg-[#3977D0] rounded-full"></div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="text-xs text-main-text/80">Целей пока нет. Создайте первую: деньги на неё не будут считаться доступными.</div> -->
+          <div class="mt-auto text-[#3E75BB] flex items-center text-sm gap-2 cursor-pointer hover:bg-nav-active w-max p-2 rounded-lg -ml-2">
+            <svg class="size-3 shrink-0 fill-current" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.46382 10.1763V0.00028038H5.97582V10.1763H4.46382ZM-0.000175714 5.80828V4.39228H10.4398V5.80828H-0.000175714Z" />
+            </svg>
+            <span>Новая цель</span>
+          </div>
+        </section>
+        <section class="bg-nav w-full h-full rounded-xl px-3 py-4 flex flex-col gap-5 md:px-5 md:py-6 shadow-[0_2px_14px_rgba(40, 80, 160, .06)]">
+          <span class="text-sm text-main-text/80">Последние операции</span>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-10 h-10 bg-nav-active/50 p-1 rounded-lg">
+                <div class="bg-nav-active w-full h-full rounded-md flex items-center justify-center text-[#596982]">
+                  <svg class="size-4 shrink-0 fill-current" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.3329 16.4996C18.646 16.5016 18.9568 16.4456 19.2496 16.3346V18.3329C19.2496 18.8191 19.0564 19.2854 18.7126 19.6293C18.3688 19.9731 17.9025 20.1662 17.4162 20.1662H4.5829C3.85355 20.1662 3.15408 19.8765 2.63835 19.3608C2.12263 18.8451 1.8329 18.1456 1.8329 17.4162V4.5829C1.81872 4.43045 1.81872 4.27702 1.8329 4.12457C1.96054 3.46725 2.31693 2.8764 2.83882 2.45688C3.3607 2.03736 4.01434 1.81629 4.68373 1.8329H14.6662C15.1525 1.8329 15.6188 2.02606 15.9626 2.36987C16.3064 2.71369 16.4996 3.18001 16.4996 3.66624V4.5829H14.6662V3.66624H4.68373C4.45345 3.65489 4.22632 3.72354 4.04088 3.86054C3.85543 3.99754 3.72306 4.19445 3.66623 4.4179C3.66084 4.47277 3.66084 4.52804 3.66623 4.5829C3.66621 4.80139 3.74423 5.01269 3.88623 5.17874C3.97229 5.27936 4.07913 5.36014 4.1994 5.41552C4.31966 5.47091 4.45049 5.49958 4.5829 5.49957H17.4162C17.9025 5.49957 18.3688 5.69272 18.7126 6.03654C19.0564 6.38036 19.2496 6.84667 19.2496 7.3329V9.33124C18.9568 9.22019 18.646 9.16425 18.3329 9.16624H15.5829C14.8536 9.16624 14.1541 9.45597 13.6384 9.97169C13.1226 10.4874 12.8329 11.1869 12.8329 11.9162V13.7496C12.8329 14.4789 13.1226 15.1784 13.6384 15.6941C14.1541 16.2098 14.8536 16.4996 15.5829 16.4996H18.3329ZM19.2496 10.3304C18.971 10.1688 18.6549 10.0835 18.3329 10.0829H15.5829C15.0967 10.0829 14.6304 10.2761 14.2865 10.6199C13.9427 10.9637 13.7496 11.43 13.7496 11.9162V13.7496C13.7496 14.2358 13.9427 14.7021 14.2865 15.0459C14.6304 15.3897 15.0967 15.5829 15.5829 15.5829H18.3329C18.8191 15.5829 19.2854 15.3897 19.6293 15.0459C19.9731 14.7021 20.1662 14.2358 20.1662 13.7496V11.9162C20.1659 11.5947 20.081 11.279 19.9201 11.0006C19.7593 10.7223 19.528 10.4912 19.2496 10.3304Z" />
+                  </svg>
+                </div>
+              </div>
+              <div class="py-2">
+                <h2 class="text-main-text font-medium">Зарплата</h2>
+                <div class="flex items-center justify-center gap-2 text-main-text/50 text-xs">
+                  <span>Сегодня</span>
+                  <span class="size-[.175rem] rounded-full bg-current"></span>
+                  <span>Зарплата</span>
+                </div>
+              </div>
+              <h2 class="ml-auto text-[#33A754]">+ 165 000 Р</h2>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-10 h-10 bg-nav-active/50 p-1 rounded-lg">
+                <div class="bg-nav-active w-full h-full rounded-md flex items-center justify-center text-[#596982]">
+                  <svg class="size-4 shrink-0 fill-current" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.00002 7C3.00002 4.239 4.79102 2 7.00002 2C9.20902 2 11 4.239 11 7C11.0609 8.01559 10.805 9.02504 10.2676 9.88896C9.73024 10.7529 8.93791 11.4287 8.00002 11.823V21C8.00002 21.2652 7.89466 21.5196 7.70713 21.7071C7.51959 21.8946 7.26524 22 7.00002 22C6.7348 22 6.48045 21.8946 6.29291 21.7071C6.10538 21.5196 6.00002 21.2652 6.00002 21V11.823C5.06213 11.4287 4.2698 10.7529 3.73242 9.88896C3.19504 9.02504 2.93913 8.01559 3.00002 7ZM19 3V7H18V3C18 2.73478 17.8947 2.48043 17.7071 2.29289C17.5196 2.10536 17.2652 2 17 2C16.7348 2 16.4804 2.10536 16.2929 2.29289C16.1054 2.48043 16 2.73478 16 3V7H15V3C15 2.73478 14.8947 2.48043 14.7071 2.29289C14.5196 2.10536 14.2652 2 14 2C13.7348 2 13.4804 2.10536 13.2929 2.29289C13.1054 2.48043 13 2.73478 13 3V8C13 8.79565 13.3161 9.55871 13.8787 10.1213C14.4413 10.6839 15.2044 11 16 11V21C16 21.2652 16.1054 21.5196 16.2929 21.7071C16.4804 21.8946 16.7348 22 17 22C17.2652 22 17.5196 21.8946 17.7071 21.7071C17.8947 21.5196 18 21.2652 18 21V11C18.7957 11 19.5587 10.6839 20.1213 10.1213C20.6839 9.55871 21 8.79565 21 8V3C21 2.73478 20.8947 2.48043 20.7071 2.29289C20.5196 2.10536 20.2652 2 20 2C19.7348 2 19.4804 2.10536 19.2929 2.29289C19.1054 2.48043 19 2.73478 19 3Z" />
+                  </svg>
+                </div>
+              </div>
+              <div class="py-2">
+                <h2 class="text-main-text font-medium">Продукты и питание</h2>
+                <div class="flex items-center justify-center gap-2 text-main-text/50 text-xs">
+                  <span>Сегодня</span>
+                  <span class="size-[.175rem] rounded-full bg-current"></span>
+                  <span>Продукты и питание</span>
+                </div>
+              </div>
+              <h2 class="ml-auto text-[#D64545]">- 5 000 Р</h2>
+            </div>
+          </div>
+          <div class="mt-auto text-[#3E75BB] flex items-center text-sm gap-2 cursor-pointer hover:bg-nav-active w-max p-2 rounded-lg -ml-2">
+            <svg class="size-3 shrink-0 fill-current" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.46382 10.1763V0.00028038H5.97582V10.1763H4.46382ZM-0.000175714 5.80828V4.39228H10.4398V5.80828H-0.000175714Z" />
+            </svg>
+            <span>Новая операция</span>
+          </div>
+        </section>
+      </div>
+    </main>
   </div>
-  <dialog id="quiz-dialog" class="fixed inset-0 z-50 hidden open:flex min-h-dvh min-w-full items-end justify-center md:items-center bg-black/20 backdrop-blur-[1px]">
+  <dialog id="dialog" class="fixed inset-0 z-50 hidden open:flex min-h-dvh min-w-full items-end justify-center md:items-center bg-black/20 backdrop-blur-[1px]">
     <div class="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-full flex-col gap-8 rounded-3xl max-md:rounded-b-none bg-nav px-2.5 py-4 md:max-w-[750px] md:px-6">
       <button id="btn-close-modal"
         class="absolute right-4 top-4 z-10 size-8 m-auto cursor-pointer rounded-full bg-modal-input/75 text-2xl text-main-text/80 hover:bg-modal-input hover:text-main-text max-md:right-3 max-md:top-3">×</button>
-      <div class="shrink-0 text-center flex flex-col gap-3">
-        <p id="quiz-step" class="hidden text-xs text-main-text/60 md:block">Шаг 1 из 4</p>
-        <div id="quiz-progress" class="flex justify-center items-center gap-1.5 w-1/2 h-1.5 mx-auto md:w-1/3">
-          <i class="w-full h-full rounded-full bg-modal-progress data-[on]:bg-modal-progress-active"></i>
-          <i class="w-full h-full rounded-full bg-modal-progress data-[on]:bg-modal-progress-active"></i>
-          <i class="w-full h-full rounded-full bg-modal-progress data-[on]:bg-modal-progress-active"></i>
-          <i class="w-full h-full rounded-full bg-modal-progress data-[on]:bg-modal-progress-active"></i>
-        </div>
-      </div>
-      <section hidden>
-        <header class="text-center">
-          <h2 class="q-title">Знакомство</h2>
-          <p class="q-sub max-w-[470px]">
-            Приложение поможет вам контролировать доходы и расходы, планировать бюджет и следить за своими накоплениями.
-          </p>
-        </header>
-
-        <div class="mt-6 flex flex-col gap-3">
-          <div>
-            <label class="q-label" for="q-name">Как вас зовут?</label>
-            <input id="q-name" name="name" class="q-field" maxlength="30" placeholder="Ваше имя" autocomplete="given-name">
-          </div>
-
-          <div>
-            <label class="q-label" for="q-balance">Ваш текущий баланс</label>
-            <input type="number" id="q-balance" name="balance" class="q-field" placeholder="0 ₽">
-          </div>
-
-          <p class="q-hint">
-            Всё необязательно: данные можно добавить позже или изменить в настройках бюджета.
-          </p>
-        </div>
-      </section>
-      <section hidden class="max-h-[400px] space-y-8 overflow-y-auto px-1 [scrollbar-width:thin] [scrollbar-color:#E8EDF6_transparent]">
-        <header class="text-center">
-          <h2 class="q-title">Регулярные платежи и доходы</h2>
-          <p class="q-sub max-w-[470px]">
-            Шаг необязательный: регулярным платёж можно сделать и позже, при добавлении операции.
-          </p>
-        </header>
-
-        <div class="flex flex-wrap gap-2">
-          <button type="button" class="q-chip">Аренда жилья</button>
-          <button type="button" class="q-chip">Коммунальные услуги</button>
-          <button type="button" class="q-chip">Связь и интернет</button>
-          <button type="button" class="q-chip">Кредит</button>
-          <button type="button" class="q-chip">Подписки</button>
-          <button type="button" class="q-chip">Транспорт</button>
-          <button type="button" class="q-chip">Зарплата</button>
-          <button type="button" class="q-chip">Подработка</button>
-        </div>
-
-        <form>
-          <fieldset class="flex gap-1 rounded-xl bg-[#F2F4F8] p-1">
-            <label class="flex-1">
-              <input class="peer sr-only" type="radio" name="type" value="exp" checked>
-              <span class="grid h-9 cursor-pointer place-items-center rounded-lg text-sm text-[#1E1E1E]/60 peer-checked:bg-white peer-checked:font-semibold peer-checked:text-[#1E1E1E]">
-                Расход
-              </span>
-            </label>
-
-            <label class="flex-1">
-              <input class="peer sr-only" type="radio" name="type" value="inc">
-              <span class="grid h-9 cursor-pointer place-items-center rounded-lg text-sm text-[#1E1E1E]/60 peer-checked:bg-white peer-checked:font-semibold peer-checked:text-[#1E1E1E]">
-                Доход
-              </span>
-            </label>
-          </fieldset>
-
-          <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label class="q-label" for="o-name">Название</label>
-              <input id="o-name" name="name" placeholder="Коммунальные услуги" class="q-field">
-            </div>
-
-            <div>
-              <label class="q-label" for="o-amount">Сумма</label>
-              <input id="o-amount" name="amount" inputmode="decimal" placeholder="4 500 ₽" class="q-field">
-            </div>
-
-            <div>
-              <label class="q-label" for="o-date">Ближайшая дата</label>
-              <input id="o-date" name="date" type="date" class="q-field">
-            </div>
-
-            <div>
-              <label class="q-label" for="o-period">Периодичность</label>
-              <select id="o-period" name="period" class="q-field">
-                <option value="once">Разово</option>
-                <option value="week">Раз в неделю</option>
-                <option value="two">Раз в 2 недели</option>
-                <option value="month" selected>Раз в месяц</option>
-              </select>
-            </div>
-
-            <label class="flex cursor-pointer items-center gap-2 text-sm text-[#1E1E1E]/60">
-              <input type="checkbox" name="man" checked class="size-4 accent-[#111A29]">
-              Обязательный платёж
-            </label>
-
-            <button type="submit" class="q-btn q-btn-primary">
-              Добавить
-            </button>
-          </div>
-        </form>
-
-        <ul id="ops-list" class="mt-4 divide-y divide-[#edf0f5] rounded-2xl bg-white px-5 shadow-[0_2px_14px_rgba(40,80,160,.07)] empty:hidden"></ul>
-
-        <p id="ops-empty" class="q-hint">
-          Пока пусто. Обязательный платёж — то, что нельзя не заплатить. Остальные траты приложение считает гибкими.
-        </p>
-      </section>
-      <section hidden class="max-h-[400px] space-y-8 overflow-y-auto px-1 [scrollbar-width:thin] [scrollbar-color:#E8EDF6_transparent]">
-        <header class="text-center">
-          <h2 class="q-title">Цели накоплений</h2>
-          <p class="q-sub max-w-[530px]">
-            Отложенные деньги не считаются доступными для трат. Цель можно создать позже, а деньги в неё отложить при добавлении операции.
-          </p>
-        </header>
-
-        <form>
-          <div class="mt-6 grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
-            <div>
-              <label class="q-label" for="g-name">Название</label>
-              <input id="g-name" name="name" placeholder="Отпуск, ноутбук, резерв" class="q-field">
-            </div>
-
-            <div>
-              <label class="q-label" for="g-saved">Уже накоплено</label>
-              <input id="g-saved" name="saved" inputmode="decimal" placeholder="0 ₽" class="q-field">
-            </div>
-
-            <div>
-              <label class="q-label" for="g-target">Целевая сумма</label>
-              <input id="g-target" name="target" inputmode="decimal" placeholder="100 000 ₽" class="q-field">
-            </div>
-
-            <div>
-              <label class="q-label" for="g-due">Срок</label>
-              <input id="g-due" name="due" type="date" class="q-field">
-            </div>
-
-            <div>
-              <label class="q-label" for="g-plan">Откладываю в месяц</label>
-              <input id="g-plan" name="plan" inputmode="decimal" placeholder="5 000 ₽" class="q-field">
-            </div>
-
-            <button type="submit" class="q-btn q-btn-primary">
-              Добавить
-            </button>
-          </div>
-        </form>
-
-        <ul id="goals-list" class="mt-4 divide-y divide-[#edf0f5] rounded-2xl bg-white px-5 shadow-[0_2px_14px_rgba(40,80,160,.07)] empty:hidden"></ul>
-
-        <p id="goals-empty" class="q-hint">
-          Пока пусто. Откладываете без конкретной цели? Создайте цель «Резерв».
-        </p>
-      </section>
-      <section>
-        <header class="text-center">
-          <h2 class="q-title">Расчёт бюджета</h2>
-          <p class="q-sub max-w-[530px]">
-            Мы подставили рекомендуемый лимит на повседневные траты. Измените его, если нужно: расчёт обновится сразу.
-          </p>
-        </header>
-
-        <div class="mt-6 grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
-          <div class="sm:col-span-2">
-            <label class="q-label" for="q-limit">Лимит на повседневные траты</label>
-            <input id="q-limit" name="limit" inputmode="decimal" placeholder="Например, 1 500 ₽" class="q-field">
-            <p class="mt-1.5 text-xs leading-relaxed text-[#D64545]">
-              Рекомендуем 0 ₽ в день, исходя из ваших данных. Можно изменить.
-            </p>
-          </div>
-
-          <div class="q-card">
-            <p class="mb-1.5 text-xs text-main-text/60">Доступно для трат</p>
-            <output id="q-free" class="text-xl text-main-text font-semibold">100 000 ₽</output>
-            <p class="mt-2 text-[11.5px] leading-normal text-main-text/60">На ближайшие 30 дней</p>
-          </div>
-
-          <div class="q-card">
-            <p class="mb-1.5 text-xs text-main-text/60">Лимит на день</p>
-            <output id="q-daily" class="text-xl text-main-text font-semibold">10 000 ₽</output>
-            <p class="mt-2 text-[11.5px] leading-normal text-main-text/60">На повседневные траты</p>
-          </div>
-        </div>
-      </section>
-      <footer class="ml-auto flex w-full gap-2 sm:w-1/2">
-        <button type="button" id="quiz-back" class="q-btn q-btn-secondary flex-1">
-          Назад
-        </button>
-        <button type="button" id="quiz-next" class="q-btn q-btn-primary flex-1">
-          Продолжить
-        </button>
-      </footer>
-      <div class="pointer-events-none hidden absolute -inset-3 -z-10 rounded-4xl bg-nav/20 md:block"></div>
+      <div id="dialog-content"></div>
     </div>
   </dialog>
-  <script src="/src/js/app.js" type="module"></script>
+  <template id="budget-select-dialog-template">
+    <fieldset class="mt-8 p-1.5 flex flex-col gap-1">
+      <legend class="sr-only">Период бюджета</legend>
+      <label class="group relative block cursor-pointer">
+        <input class="sr-only" type="radio" name="bp-desk" value="day" checked>
+        <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+          <span>Бюджет на сегодня<small class="block text-xs text-main-text/60">6 декабря</small></span>
+          <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5 9-10"/>
+          </svg>
+        </span>
+      </label>
+      <label class="group relative block cursor-pointer">
+        <input class="sr-only" type="radio" name="bp-desk" value="week">
+        <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+          <span>Бюджет на неделю<small class="block text-xs text-main-text/60">30 ноября – 6 декабря</small></span>
+          <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5 9-10"/>
+          </svg>
+        </span>
+      </label>
+      <label class="group relative block cursor-pointer">
+        <input class="sr-only" type="radio" name="bp-desk" value="month">
+        <span class="flex items-center justify-between gap-6 rounded-lg px-3 py-2 text-sm transition-colors group-hover:bg-nav-active group-has-[:checked]:bg-nav-active group-has-[:checked]:text-nav-active-text">
+          <span>Бюджет на месяц<small class="block text-xs text-main-text/60">1 – 31 декабря</small></span>
+          <svg class="size-4 shrink-0 text-nav-active-text opacity-0 group-has-[:checked]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 5 5 9-10"/>
+          </svg>
+        </span>
+      </label>
+    </fieldset>
+  </template>
+  <script src="./src/js/app.js" type="module"></script>
 </body>
 </html>
